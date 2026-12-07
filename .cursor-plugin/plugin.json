@@ -1,10 +1,10 @@
 {
   "name": "superpowers",
-  "displayName": "Superpowers",
-  "description": "Core skills library: TDD, debugging, collaboration patterns, and proven techniques",
+  "displayName": "Cleanest Code",
+  "description": "Engineering workflows for planning, testing, debugging, collaboration, and review",
   "version": "7.0.2",
-  "homepage": "https://github.com/daryajj01-hgd/superpowers-engineering",
-  "repository": "https://github.com/daryajj01-hgd/superpowers-engineering",
+  "homepage": "https://github.com/daryajj01-hgd/Cleanest-Code",
+  "repository": "https://github.com/daryajj01-hgd/Cleanest-Code",
   "license": "MIT",
   "keywords": [
     "skills",

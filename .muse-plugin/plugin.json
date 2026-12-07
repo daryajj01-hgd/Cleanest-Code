@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "name": "superpowers",
-  "displayName": "Superpowers",
+  "displayName": "Cleanest Code",
   "version": "7.0.2",
-  "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
+  "description": "Cleanest Code engineering skills for Muse: TDD, debugging, collaboration patterns, and proven techniques",
   "compat": {
     "source": "native",
     "manifestDir": ".muse-plugin"

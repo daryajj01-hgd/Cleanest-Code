@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-labelledby="title">
+  <title id="title">Cleanest Code</title>
+  <g transform="translate(24 24)">
+    <rect width="192" height="192" rx="42" fill="#0B1220"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+      <path d="m68 65-43 55 43 55" stroke="#FAFAF8"/>
+      <path d="m124 65 43 55-43 55" stroke="#FAFAF8"/>
+      <path d="m73 119 22 22 46-51" stroke="#2563EB"/>
+    </g>
+  </g>
+  <text x="260" y="112" fill="#0B1220" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">Cleanest</text>
+  <text x="260" y="190" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">Code</text>
+</svg>

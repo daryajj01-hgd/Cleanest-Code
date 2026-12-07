@@ -1,9 +1,9 @@
 {
   "name": "superpowers",
-  "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
+  "description": "Cleanest Code engineering workflows for Claude Code: planning, TDD, debugging, collaboration, and review",
   "version": "7.0.2",
-  "homepage": "https://github.com/daryajj01-hgd/superpowers-engineering",
-  "repository": "https://github.com/daryajj01-hgd/superpowers-engineering",
+  "homepage": "https://github.com/daryajj01-hgd/Cleanest-Code",
+  "repository": "https://github.com/daryajj01-hgd/Cleanest-Code",
   "license": "MIT",
   "keywords": [
     "skills",

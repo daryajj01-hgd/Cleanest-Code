@@ -1,10 +1,10 @@
 {
-  "name": "superpowers-engineering",
-  "description": "Development marketplace for Superpowers core skills library",
+  "name": "cleanest-code",
+  "description": "Cleanest Code engineering workflow toolkit for coding agents",
   "plugins": [
     {
       "name": "superpowers",
-      "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
+      "description": "Cleanest Code engineering workflows for Muse: planning, TDD, debugging, collaboration, and review",
       "version": "7.0.2",
       "source": "./"
     }

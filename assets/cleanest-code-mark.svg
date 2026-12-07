@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Cleanest Code mark</title>
+  <rect width="512" height="512" rx="112" fill="#0B1220"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="38">
+    <path d="M177 145 77 256l100 111" stroke="#FAFAF8"/>
+    <path d="m335 145 100 111-100 111" stroke="#FAFAF8"/>
+    <path d="m188 259 48 48 98-108" stroke="#2563EB"/>
+  </g>
+</svg>

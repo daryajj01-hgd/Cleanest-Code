@@ -1,4 +1,4 @@
-# Installing Superpowers for OpenCode
+# Installing Cleanest Code for OpenCode
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git"]
+  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
 }
 ```
 
@@ -24,7 +24,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git"]
+  "plugins": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
 }
 ```
 
@@ -33,13 +33,11 @@ For a local V2 installation, configure the repository directory containing
 path. Discovered plugin symlinks remain supported.
 
 Restart OpenCode. V2 uses the `opencode` command; `opencode2` may be available
-as an alias. The plugin installs through OpenCode's plugin manager and
-registers all skills.
+as an alias. Cleanest Code installs through OpenCode's plugin manager and registers its engineering skills.
 
-Verify by asking: "Tell me about your superpowers"
+Verify by asking: "Show me the Cleanest Code engineering workflows available in this session."
 
-OpenCode uses its own plugin install. If you also use Claude Code, Codex, or
-another harness, install Superpowers separately for each one.
+OpenCode uses its own Cleanest Code plugin installation. If you also use Claude Code, Codex, or another coding environment, install Cleanest Code separately for each one.
 
 ## Migrating from the old symlink-based install
 
@@ -69,9 +67,9 @@ use skill tool to load brainstorming
 
 ## Updating
 
-OpenCode installs Superpowers through a git-backed package spec. Some OpenCode
+OpenCode installs Cleanest Code through its existing git-backed package identifier. Some OpenCode
 and Bun versions pin that resolved git dependency in a lockfile or cache, so a
-restart may not pick up the newest Superpowers commit. If updates do not appear,
+restart may not pick up the newest Cleanest Code commit. If updates do not appear,
 clear OpenCode's package cache or reinstall the plugin.
 
 To pin a specific version, add a tag or commit to the spec (same form for the
@@ -79,7 +77,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git#v7.0.2"]
+  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git#v7.0.2"]
 }
 ```
 
@@ -105,7 +103,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git --prefix "$HOME\.config\opencode"
+npm install superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -162,5 +160,5 @@ Skills speak in actions ("create a todo", "dispatch a subagent", "read a file").
 
 ## Getting Help
 
-- Report issues: https://github.com/daryajj01-hgd/superpowers-engineering/issues
-- Full documentation: https://github.com/daryajj01-hgd/superpowers-engineering/blob/main/docs/README.opencode.md
+- Report issues: https://github.com/daryajj01-hgd/Cleanest-Code/issues
+- Full documentation: https://github.com/daryajj01-hgd/Cleanest-Code/blob/main/docs/README.opencode.md
