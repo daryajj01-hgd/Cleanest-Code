@@ -1,4 +1,4 @@
-# Superpowers — Contributor Guidelines
+# Cleanest-Code — Contributor Guidelines
 
 ## If You Are an AI Agent
 
