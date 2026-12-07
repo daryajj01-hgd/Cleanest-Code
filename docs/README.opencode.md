@@ -12,7 +12,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
+  "plugin": ["cleanest-code@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
 }
 ```
 
@@ -22,7 +22,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
+  "plugins": ["cleanest-code@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
 }
 ```
 
@@ -38,17 +38,17 @@ Verify by asking: "Show me the Cleanest Code engineering workflows available in 
 
 ### Migrating from the old symlink-based install (V1)
 
-If you previously installed superpowers using `git clone` and symlinks, remove the old setup:
+If you previously installed Cleanest Code using `git clone` and symlinks, remove the old setup:
 
 ```bash
 # Remove old symlinks
-rm -f ~/.config/opencode/plugins/superpowers.js
-rm -rf ~/.config/opencode/skills/superpowers
+rm -f ~/.config/opencode/plugins/cleanest-code.js
+rm -rf ~/.config/opencode/skills/cleanest-code
 
 # Optionally remove the cloned repo
-rm -rf ~/.config/opencode/superpowers
+rm -rf ~/.config/opencode/cleanest-code
 
-# Remove skills.paths from opencode.json if you added one for superpowers
+# Remove skills.paths from opencode.json if you added one for Cleanest Code
 ```
 
 Then follow the installation steps above.
@@ -111,7 +111,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git#V7.0.2"]
+  "plugin": ["cleanest-code@git+https://github.com/daryajj01-hgd/Cleanest-Code.git#V7.0.2"]
 }
 ```
 
@@ -128,7 +128,7 @@ The plugin does two things, using host-flavor-specific APIs:
     - **V1:** via `experimental.chat.messages.transform` hook
     - **V2:** via `ctx.session.hook()` on `context`, `compaction`, and `generate` — the V2 equivalent (confirmed active at runtime). Registering on all three keeps compaction requests on the same cached prompt prefix as normal turns.
 
-Controller sessions receive the using-superpowers bootstrap in transient model
+Controller sessions receive the using-cleanest-code bootstrap in transient model
 context. Delegated child sessions keep access to native skills but do not receive
 the controller bootstrap. A manual fork without a parent session keeps controller
 behavior. When V2 native compaction retains earlier user messages (the default
@@ -148,7 +148,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" / "mark complete in todo list" → `todowrite`
 - `Subagent (general-purpose):` template → OpenCode's `task` tool with `subagent_type: "general"` (or `"explore"` for codebase exploration)
-- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill name (`superpowers:brainstorming` → `name: "brainstorming"`)
+- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill name (`cleanest-code:brainstorming` → `name: "brainstorming"`)
 - "Read a file" → `read`
 - "Create a file" / "edit a file" / "delete a file" → `apply_patch`
 - "Run a shell command" → `bash`
@@ -159,7 +159,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" → V2 has no todo tool of any kind; the mapping tells the model to track the plan in a markdown file (or the harness's plan facility) instead
 - `Subagent (general-purpose):` template → OpenCode's `subagent` tool with `agent: "general"` (or `"explore"`); pass `sessionID` to continue a previous subagent
-- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill id (`superpowers:brainstorming` → `id: "brainstorming"`)
+- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill id (`cleanest-code:brainstorming` → `id: "brainstorming"`)
 - "Read a file" → `read`
 - "Create, edit, or delete files" → use `patch` with `patchText` when available; otherwise use `write` to create or overwrite files, `edit` for targeted changes, and `shell` for deletion
 - "Run a shell command" → `shell` (`command`, `workdir`, `timeout`, `background`)
@@ -178,14 +178,14 @@ In short, V2 renamed `task` → `subagent` (the agent name moved from `subagent_
 **V1:** Check OpenCode logs:
 
 ```
-opencode run --print-logs "hello" 2>&1 | grep -i superpowers
+opencode run --print-logs "hello" 2>&1 | grep -i cleanest-code
 ```
 
 **V2:** Plugins load in the background server, whose logs `--print-logs` only
 shows with `--standalone`:
 
 ```
-opencode run --standalone --print-logs "hello" 2>&1 | grep -i superpowers
+opencode run --standalone --print-logs "hello" 2>&1 | grep -i cleanest-code
 ```
 
 Or inspect `~/.local/share/opencode/log/opencode.log`, filtering for `role=server`.
@@ -202,7 +202,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git --prefix "$HOME\.config\opencode"
+npm install cleanest-code@git+https://github.com/daryajj01-hgd/Cleanest-Code.git --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -213,7 +213,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\cleanest-code"]
 }
 ```
 
@@ -221,7 +221,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\cleanest-code"]
 }
 ```
 
