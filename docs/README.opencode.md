@@ -111,7 +111,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git#v7.0.2"]
+  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git#V7.0.2"]
 }
 ```
 
