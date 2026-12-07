@@ -19,5 +19,8 @@
   ],
   "homepage": "https://github.com/daryajj01-hgd/Cleanest-Code",
   "repository": "https://github.com/daryajj01-hgd/Cleanest-Code",
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "Cleanest Code maintainers"
+  }
 }
