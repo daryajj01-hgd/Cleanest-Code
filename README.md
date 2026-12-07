@@ -4,14 +4,24 @@
   <img src="assets/cleanest-code-lockup.svg" alt="Cleanest Code" width="520" />
 </p>
 
+**A control layer for dependable AI-assisted software delivery.**
 
-Cleanest Code is an engineering workflow toolkit for coding agents. It turns ideas into reliable software through deliberate planning, test-driven development, systematic debugging, collaboration, and review.
+Cleanest Code helps coding agents move from an open-ended request to a result that can be inspected, trusted, and handed over. It brings structure to the decisions surrounding code: understanding the real objective, choosing a sound approach, keeping work contained, checking behavior, and making the outcome clear.
 
-Bring a consistent engineering process to the coding environment you already use, with reusable skills and clear operating instructions across multiple agent platforms.
+Rather than prescribing one rigid way to work, Cleanest Code equips an agent with reusable engineering capabilities it can apply at the right moment. The result is a more deliberate development experience, with fewer unexplained changes and stronger evidence behind completed work.
 
-## Brand identity
+## What it brings to a project
 
-See [BRAND.md](BRAND.md) for the visual identity, color palette, typography, and logo usage guidelines.
+- **Clearer decisions** — turn loosely defined requests into shared context, explicit constraints, and actionable direction.
+- **Controlled execution** — break complex work into manageable pieces and isolate changes when that improves safety.
+- **Behavior you can check** — use tests and focused verification to establish whether a change does what it is meant to do.
+- **Diagnosis over guesswork** — trace failures to their causes and make corrections that address the underlying problem.
+- **Useful collaboration** — coordinate parallel work and specialist agents without losing sight of the overall result.
+- **A reviewable handoff** — inspect changes, address feedback, and report what was actually verified.
+
+## Built for real development environments
+
+Cleanest Code provides reusable skills, agent instructions, and environment-specific integration metadata. Use it with the coding environment already part of your workflow.
 
 ## Installation
 
@@ -72,36 +82,31 @@ hermes plugins install daryajj01-hgd/Cleanest-Code --enable
 devin plugins install daryajj01-hgd/Cleanest-Code
 ```
 
-## Engineering workflow
+## Designed around the full delivery cycle
 
-1. **Explore and clarify** — understand the goal, constraints, and expected outcome.
-2. **Design and plan** — agree on an approach and create a verifiable implementation plan.
-3. **Build in isolation** — use a dedicated worktree or branch when appropriate.
-4. **Develop with tests** — establish the expected behavior, make the smallest change, and verify it.
-5. **Debug systematically** — investigate root causes rather than applying speculative fixes.
-6. **Review and deliver** — inspect the result, run final checks, and close out the work clearly.
+**Understand** the request and its boundaries. **Choose** an approach that fits the codebase. **Execute** in focused, manageable changes. **Check** the behavior with relevant tests and tools. **Inspect** the final diff. **Communicate** the result, including any checks that could not be completed.
+
+These are capabilities an agent can draw on as the task requires—not a one-size-fits-all script that every change must follow.
 
 ## Included capabilities
 
-- Idea exploration and implementation planning
-- Subagent-driven development and parallel execution
-- Test-driven development
-- Systematic debugging
+- Request exploration and technical design
+- Implementation planning and task decomposition
+- Subagent coordination and parallel execution
+- Git worktree and isolated change management
+- Test-driven development and targeted verification
+- Root-cause debugging
 - Code review and review-response workflows
-- Git worktree management
-- Verification before completion
 - Skill authoring and workflow diagnostics
 
 ## Updating
 
 Use the update command supported by your coding environment, or reinstall from this repository.
 
+## Notice
 
-
-See [NOTICE](NOTICE) for the distinction between upstream copyright attribution and the current independent maintainers.
-
-
+See [NOTICE](NOTICE) for distribution and license information.
 
 ## License
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for the complete license and copyright notice.
+Distributed under the MIT License. See [LICENSE](LICENSE) for the applicable copyright notice and license terms.
