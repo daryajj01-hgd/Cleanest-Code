@@ -10,6 +10,10 @@ Cleanest Code helps coding agents move from an open-ended request to a result th
 
 Rather than prescribing one rigid way to work, Cleanest Code equips an agent with reusable engineering capabilities it can apply at the right moment. The result is a more deliberate development experience, with fewer unexplained changes and stronger evidence behind completed work.
 
+## Brand identity
+
+See [BRAND.md](BRAND.md) for the visual identity, color palette, typography, and logo usage guidelines.
+
 ## What it brings to a project
 
 - **Clearer decisions** — turn loosely defined requests into shared context, explicit constraints, and actionable direction.
