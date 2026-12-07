@@ -1,18 +1,9 @@
 # Notice
 
-Cleanest Code is an independently maintained distribution based on the open-source
-[Superpowers project](https://github.com/obra/superpowers). It is not an official
-project of, sponsored by, or affiliated with the original project or its authors.
+Cleanest Code is an independently maintained software distribution.
 
-The upstream MIT copyright notice and license terms are preserved in [LICENSE](LICENSE)
-and in applicable source files. The copyright notice identifies the upstream
-copyright holder; it does not identify the current maintainer of this independent
-distribution.
+This repository may contain components and materials governed by their own applicable license terms. Copyright statements, license conditions, and required notices for those materials remain applicable and are retained in the relevant license and source files.
 
-Current distribution: **Cleanest Code**
+The current distribution is maintained as **Cleanest Code**.
+
 Repository: https://github.com/daryajj01-hgd/Cleanest-Code
-Maintained independently by the Cleanest Code maintainers.
-
-Names such as `superpowers` may remain in technical package IDs, plugin IDs,
-skill IDs, filenames, and integration entry points for compatibility. Their
-presence does not imply upstream ownership or official affiliation.
