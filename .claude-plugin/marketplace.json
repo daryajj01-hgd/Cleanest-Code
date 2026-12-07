@@ -3,7 +3,7 @@
   "description": "Cleanest Code engineering workflow toolkit for coding agents",
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "cleanest-code",
       "description": "Cleanest Code engineering workflows for Claude Code: planning, TDD, debugging, collaboration, and review",
       "version": "7.0.2",
       "source": "./"
