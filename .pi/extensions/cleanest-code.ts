@@ -13,7 +13,7 @@ const bootstrapSkillPath = resolve(skillsDir, "using-cleanest-code", "SKILL.md")
 
 let cachedBootstrap: string | null | undefined;
 
-export default function cleanest-codePiExtension(pi: ExtensionAPI) {
+export default function cleanestCodePiExtension(pi: ExtensionAPI) {
 	let injectBootstrap = true;
 
 	pi.on("session_start", async () => {
@@ -60,7 +60,7 @@ function getBootstrapContent(): string | null {
 		cachedBootstrap = `${EXTREMELY_IMPORTANT_MARKER}
 ${BOOTSTRAP_MARKER}
 
-You have cleanest-code.
+You have Cleanest Code workflows.
 
 The using-cleanest-code skill content is included below and is already loaded for this Pi session. Follow it now. Do not try to load using-cleanest-code again.
 

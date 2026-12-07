@@ -25,7 +25,7 @@ Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it h
 
 ## Skill Priority
 
-When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Cleanest Code' most common process skills, but the rule holds for any of them.
+When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Cleanest Code’s most common process skills, but the rule holds for any of them.
 
 - "Let's build X" → cleanest-code:brainstorming first, then implementation skills.
 - "Fix this bug" → cleanest-code:systematic-debugging first, then domain skills.
