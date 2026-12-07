@@ -100,6 +100,12 @@ Use the update command supported by your coding environment, or reinstall from t
 
 Cleanest Code is an independently maintained distribution based on the open-source [Superpowers project](https://github.com/obra/superpowers). It is not an official project of, or affiliated with, the original authors. Original copyright and attribution notices are retained in the source files and in the MIT license.
 
+See [NOTICE](NOTICE) for the distinction between upstream copyright attribution and the current independent maintainers.
+
+### Compatibility identifiers
+
+Some platform manifests, package names, plugin IDs, entry-point filenames, and skill IDs still use the legacy `superpowers` identifier. These are retained where they are part of an installation contract, import path, or cross-platform integration; changing them without a platform-specific migration could break existing installs. The user-facing product name is **Cleanest Code**. These compatibility identifiers do not indicate that this repository is the upstream project or an official release from its authors.
+
 ## License
 
 Distributed under the MIT License. See [LICENSE](LICENSE) for the complete license and copyright notice.
