@@ -96,9 +96,7 @@ devin plugins install daryajj01-hgd/Cleanest-Code
 
 Use the update command supported by your coding environment, or reinstall from this repository.
 
-## Credits and provenance
 
-Cleanest Code is an independently maintained distribution based on the open-source [Superpowers project](https://github.com/obra/superpowers). It is not an official project of, or affiliated with, the original authors. Original copyright and attribution notices are retained in the source files and in the MIT license.
 
 See [NOTICE](NOTICE) for the distinction between upstream copyright attribution and the current independent maintainers.
 
