@@ -1,9 +1,9 @@
 /**
- * Superpowers plugin for OpenCode.ai
+ * Cleanest Code plugin for OpenCode.ai
  *
  * Dual-compatible with OpenCode V1 and V2.
  *
- * V1 (opencode): loaded via named export SuperpowersPlugin — provides config
+ * V1 (opencode): loaded via named export CleanestCodePlugin — provides config
  * hook for skills registration and experimental.chat.messages.transform for
  * bootstrap injection.
  *
@@ -23,7 +23,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Skills directory shared by V1 (config hook) and V2 (setup/ctx.skill.transform)
-const superpowersSkillsDir = path.resolve(__dirname, '../../skills');
+const cleanestCodeSkillsDir = path.resolve(__dirname, '../../skills');
 
 // Simple frontmatter extraction (avoid dependency on skills-core for
 // bootstrap). Handles plain `key: value` lines, quoted values (including
@@ -79,7 +79,7 @@ export const V1_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
 - Create or update todos → \`todowrite\`
 - \`Subagent (general-purpose):\` → \`task\` with \`subagent_type: "general"\`
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`superpowers:\` prefix skills use when they name each other (\`superpowers:brainstorming\` → \`skill\` with \`name: "brainstorming"\`)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`cleanest-code:\` prefix skills use when they name each other (\`cleanest-code:brainstorming\` → \`skill\` with \`name: "brainstorming"\`)
 - Read files → \`read\`
 - Create, edit, or delete files → \`apply_patch\`
 - Run shell commands → \`bash\`
@@ -97,7 +97,7 @@ export const V2_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
 - Create or update todos → OpenCode v2 has no todo tool; track the plan in a markdown file (or the harness's plan facility) instead
 - \`Subagent (general-purpose):\` → \`subagent\` with \`agent: "general"\` (give it \`description\` and \`prompt\`, optionally \`background\`; pass \`sessionID\` to continue a previous subagent)
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`superpowers:\` prefix skills use when they name each other (\`superpowers:brainstorming\` → \`skill\` with \`id: "brainstorming"\`)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`cleanest-code:\` prefix skills use when they name each other (\`cleanest-code:brainstorming\` → \`skill\` with \`id: "brainstorming"\`)
 - Read files → \`read\`
 - Create, edit, or delete files → use \`patch\` with \`patchText\` when available; otherwise use \`write\` to create or overwrite files, \`edit\` for targeted changes, and \`shell\` for deletion
 - Run shell commands → \`shell\` (\`command\`, \`workdir\`, \`timeout\`, \`background\`)
@@ -116,15 +116,15 @@ const _bootstrapCache = new Map(); // mapping -> bootstrap (null = file missing)
 // Opening of every injected bootstrap part. The already-injected guards match
 // it at the start of a part, so a prompt that merely mentions the tag (#2197)
 // is not mistaken for the bootstrap.
-const BOOTSTRAP_MARKER = '<EXTREMELY_IMPORTANT>\nYou have superpowers.';
+const BOOTSTRAP_MARKER = '<EXTREMELY_IMPORTANT>\nYou have Cleanest Code workflows.';
 
 // Helper to generate bootstrap content (cached after first call per mapping)
 const getBootstrapContent = (toolMapping) => {
   // Return cached result on subsequent calls
   if (_bootstrapCache.has(toolMapping)) return _bootstrapCache.get(toolMapping);
 
-  // Try to load using-superpowers skill
-  const skillPath = path.join(superpowersSkillsDir, 'using-superpowers', 'SKILL.md');
+  // Try to load using-cleanest-code skill
+  const skillPath = path.join(cleanestCodeSkillsDir, 'using-cleanest-code', 'SKILL.md');
   if (!fs.existsSync(skillPath)) {
     _bootstrapCache.set(toolMapping, null);
     return null;
@@ -135,7 +135,7 @@ const getBootstrapContent = (toolMapping) => {
 
   _bootstrapCache.set(toolMapping, `${BOOTSTRAP_MARKER}
 
-**IMPORTANT: The using-superpowers skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "using-superpowers" again - that would be redundant.**
+**IMPORTANT: The using-cleanest-code skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "using-cleanest-code" again - that would be redundant.**
 
 ${content}
 
@@ -207,7 +207,7 @@ const isChildSession = async (fetchSession, sessionID) => {
   } catch (err) {
     // Fail open: on lookup errors keep injecting (previous behavior) and do
     // not cache, so a transient failure can recover on the next step.
-    console.error('[superpowers] session lookup failed, treating session as top-level:', err);
+    console.error('[cleanest-code] session lookup failed, treating session as top-level:', err);
     return false;
   }
   _cacheChildSession(sessionID, isChild);
@@ -221,9 +221,9 @@ const isChildSession = async (fetchSession, sessionID) => {
  * Provides: config hook (V1 skills registration) + bootstrap injection
  * (experimental.chat.messages.transform).
  */
-export const SuperpowersPlugin = async ({ client, directory }) => {
+export const CleanestCodePlugin = async ({ client, directory }) => {
   return {
-    // Inject skills path into live config so OpenCode discovers superpowers skills
+    // Inject skills path into live config so OpenCode discovers Cleanest Code skills
     // without requiring manual symlinks or config file edits.
     config: async (config) => {
       // V2: skills is a flat array — skip, setup() handles V2 skill registration
@@ -232,8 +232,8 @@ export const SuperpowersPlugin = async ({ client, directory }) => {
       // V1: skills is { paths: [...] }
       config.skills = config.skills || {};
       config.skills.paths = config.skills.paths || [];
-      if (!config.skills.paths.includes(superpowersSkillsDir)) {
-        config.skills.paths.push(superpowersSkillsDir);
+      if (!config.skills.paths.includes(cleanestCodeSkillsDir)) {
+        config.skills.paths.push(cleanestCodeSkillsDir);
       }
     },
 
@@ -295,7 +295,7 @@ export const SuperpowersPlugin = async ({ client, directory }) => {
 async function setup(ctx) {
   // V1 (observed on opencode 1.18.18) also invokes default.setup, but with a
   // V1-shaped ctx that lacks the skill/session domains. Detect it and return
-  // quietly — V1 is served entirely by the SuperpowersPlugin named export.
+  // quietly — V1 is served entirely by the CleanestCodePlugin named export.
   if (!ctx || !ctx.skill || typeof ctx.skill.transform !== 'function' || !ctx.session || typeof ctx.session.hook !== 'function') {
     return;
   }
@@ -303,10 +303,10 @@ async function setup(ctx) {
   // 1. Register skills (one transform; one draft.add per skill)
   try {
     const skills = [];
-    if (fs.existsSync(superpowersSkillsDir)) {
-      for (const entry of fs.readdirSync(superpowersSkillsDir, { withFileTypes: true })) {
+    if (fs.existsSync(cleanestCodeSkillsDir)) {
+      for (const entry of fs.readdirSync(cleanestCodeSkillsDir, { withFileTypes: true })) {
         if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
-        const skillPath = path.join(superpowersSkillsDir, entry.name, 'SKILL.md');
+        const skillPath = path.join(cleanestCodeSkillsDir, entry.name, 'SKILL.md');
         if (!fs.existsSync(skillPath)) continue;
         const { frontmatter, content } = extractAndStripFrontmatter(fs.readFileSync(skillPath, 'utf8'));
         skills.push({
@@ -333,14 +333,14 @@ async function setup(ctx) {
         try {
           draft.add(skill);
         } catch (err) {
-          console.error(`[superpowers] skill "${skill.id}" rejected by host, skipping:`, err);
+          console.error(`[cleanest-code] skill "${skill.id}" rejected by host, skipping:`, err);
         }
       }
     });
   } catch (err) {
     // Never break plugin activation: one failing plugin takes down the whole
     // V2 generation (including provider/catalog plugins => no models in TUI).
-    console.error('[superpowers] skill registration failed:', err);
+    console.error('[cleanest-code] skill registration failed:', err);
   }
 
   // 2. Inject bootstrap into first user message via V2 session hooks.
@@ -349,7 +349,7 @@ async function setup(ctx) {
   // compaction payload is the same `{ sessionID, messages, ... }` shape as
   // context (observed on 2.1.2/2.1.3); generate's is taken from upstream
   // source and the built-in plugins, not observed. OpenCode's
-  // own built-in plugins register on all three; if superpowers only covers
+  // own built-in plugins register on all three; if Cleanest Code only covers
   // `context`, the other two requests diverge from the cached prefix at
   // exactly the position the bootstrap would have occupied, forcing a cold
   // re-prefill of the whole session on the largest request of its lifetime.
@@ -379,14 +379,14 @@ async function setup(ctx) {
       }
     } catch (err) {
       // Never let hook callback errors break the request pipeline.
-      console.error('[superpowers] session hook failed:', err);
+      console.error('[cleanest-code] session hook failed:', err);
     }
   };
   for (const hookName of ['context', 'compaction', 'generate']) {
     try {
       await ctx.session.hook(hookName, injectBootstrap);
     } catch (err) {
-      console.error(`[superpowers] session hook registration failed (${hookName}):`, err);
+      console.error(`[cleanest-code] session hook registration failed (${hookName}):`, err);
     }
   }
 }
@@ -395,11 +395,11 @@ async function setup(ctx) {
  * Default Export: { id, server, setup }
  *
  * V2 PluginSupervisor reads { id, setup }.
- * V1 reads named export SuperpowersPlugin.
+ * V1 reads named export CleanestCodePlugin.
  * server() is exported for V1 compatibility.
  */
 export default {
-  id: 'superpowers',
-  server: SuperpowersPlugin,
+  id: 'cleanest-code',
+  server: CleanestCodePlugin,
   setup,
 };

@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "cleanest-code",
       "source": {
         "source": "url",
         "url": "./"
