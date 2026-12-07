@@ -61,12 +61,21 @@ if manifest["author"] != claude_manifest["author"]:
 logo = root / manifest["logo"]
 if not logo.is_file():
     fail(f"logo {manifest['logo']!r} does not exist")
-header = logo.read_bytes()[:26]
-if header[:8] != b"\x89PNG\r\n\x1a\n":
-    fail("logo is not a PNG")
-width, height = struct.unpack(">II", header[16:24])
-if width != height or width < 128:
-    fail(f"logo must be square and at least 128x128, got {width}x{height}")
+logo_bytes = logo.read_bytes()
+if logo_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+    header = logo_bytes[:26]
+    width, height = struct.unpack(">II", header[16:24])
+    if width != height or width < 128:
+        fail(f"logo must be square and at least 128x128, got {width}x{height}")
+elif logo.suffix.lower() == ".svg":
+    svg = logo_bytes.decode("utf-8")
+    view_box = re.search(r'viewBox="0 0 (\\d+(?:\\.\\d+)?) (\\d+(?:\\.\\d+)?)"', svg)
+    if "<svg" not in svg or "</svg>" not in svg or not view_box:
+        fail("SVG logo must be well-formed and declare a viewBox")
+    if float(view_box.group(1)) != float(view_box.group(2)):
+        fail("SVG logo viewBox must be square")
+else:
+    fail("logo must be a PNG or SVG")
 
 # --- Version bumps ---------------------------------------------------------
 version_config = json.loads((root / ".version-bump.json").read_text(encoding="utf-8"))
