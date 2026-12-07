@@ -21,7 +21,7 @@ Install the plugin for the coding environment you use. Each environment has its 
 
 ```text
 /plugin marketplace add daryajj01-hgd/Cleanest-Code
-/plugin install superpowers@cleanest-code
+/plugin install cleanest-code@cleanest-code
 ```
 
 ### Codex
