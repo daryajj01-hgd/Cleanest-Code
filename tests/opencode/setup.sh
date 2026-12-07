@@ -19,13 +19,13 @@ export OPENCODE_CONFIG_DIR="$TEST_HOME/.config/opencode"
 #   $OPENCODE_CONFIG_DIR/cleanest-code/.opencode/plugins/cleanest-code.js ← plugin file
 #   $OPENCODE_CONFIG_DIR/plugins/cleanest-code.js   ← symlink OpenCode reads
 
-SUPERPOWERS_DIR="$OPENCODE_CONFIG_DIR/cleanest-code"
-CLEANEST_CODE_SKILLS_DIR="$SUPERPOWERS_DIR/skills"
-CLEANEST_CODE_PLUGIN_FILE="$SUPERPOWERS_DIR/.opencode/plugins/cleanest-code.js"
+CLEANEST_CODE_DIR="$OPENCODE_CONFIG_DIR/cleanest-code"
+CLEANEST_CODE_SKILLS_DIR="$CLEANEST_CODE_DIR/skills"
+CLEANEST_CODE_PLUGIN_FILE="$CLEANEST_CODE_DIR/.opencode/plugins/cleanest-code.js"
 
 # Install skills
-mkdir -p "$SUPERPOWERS_DIR"
-cp -r "$REPO_ROOT/skills" "$SUPERPOWERS_DIR/"
+mkdir -p "$CLEANEST_CODE_DIR"
+cp -r "$REPO_ROOT/skills" "$CLEANEST_CODE_DIR/"
 
 # Install plugin
 mkdir -p "$(dirname "$CLEANEST_CODE_PLUGIN_FILE")"
@@ -67,7 +67,7 @@ EOF
 
 echo "Setup complete: $TEST_HOME"
 echo "OPENCODE_CONFIG_DIR:  $OPENCODE_CONFIG_DIR"
-echo "Superpowers dir:      $SUPERPOWERS_DIR"
+echo "Cleanest Code dir:      $CLEANEST_CODE_DIR"
 echo "Skills dir:           $CLEANEST_CODE_SKILLS_DIR"
 echo "Plugin file:          $CLEANEST_CODE_PLUGIN_FILE"
 echo "Plugin registered at: $OPENCODE_CONFIG_DIR/plugins/cleanest-code.js"
@@ -83,6 +83,6 @@ cleanup_test_env() {
 # Export for use in tests
 export -f cleanup_test_env
 export REPO_ROOT
-export SUPERPOWERS_DIR
+export CLEANEST_CODE_DIR
 export CLEANEST_CODE_SKILLS_DIR
 export CLEANEST_CODE_PLUGIN_FILE
