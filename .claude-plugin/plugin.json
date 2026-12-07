@@ -12,5 +12,8 @@
     "collaboration",
     "best-practices",
     "workflows"
-  ]
+  ],
+  "author": {
+    "name": "Cleanest Code maintainers"
+  }
 }

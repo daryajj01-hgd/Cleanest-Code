@@ -23,7 +23,7 @@
     "displayName": "Cleanest Code",
     "shortDescription": "Planning, TDD, debugging, and delivery workflows for coding agents",
     "longDescription": "Guide coding agents through idea exploration, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and reliable delivery.",
-    "developerName": "Jesse Vincent",
+    "developerName": "Cleanest Code maintainers",
     "capabilities": [
       "Interactive",
       "Read",
