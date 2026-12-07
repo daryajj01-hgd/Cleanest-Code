@@ -1,6 +1,6 @@
 {
-  "name": "superpowers",
-  "description": "Core skills library: TDD, debugging, collaboration patterns, and proven techniques",
+  "name": "cleanest-code",
+  "description": "Cleanest Code engineering workflows for AI coding agents: planning, TDD, debugging, collaboration, and code review.",
   "version": "7.0.2",
   "contextFileName": "GEMINI.md"
 }
