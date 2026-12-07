@@ -100,9 +100,7 @@ Use the update command supported by your coding environment, or reinstall from t
 
 See [NOTICE](NOTICE) for the distinction between upstream copyright attribution and the current independent maintainers.
 
-### Compatibility identifiers
 
-Some platform manifests, package names, plugin IDs, entry-point filenames, and skill IDs still use the legacy `superpowers` identifier. These are retained where they are part of an installation contract, import path, or cross-platform integration; changing them without a platform-specific migration could break existing installs. The user-facing product name is **Cleanest Code**. These compatibility identifiers do not indicate that this repository is the upstream project or an official release from its authors.
 
 ## License
 
