@@ -69,7 +69,7 @@ if logo_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
         fail(f"logo must be square and at least 128x128, got {width}x{height}")
 elif logo.suffix.lower() == ".svg":
     svg = logo_bytes.decode("utf-8")
-    view_box = re.search(r'viewBox="0 0 (\\d+(?:\\.\\d+)?) (\\d+(?:\\.\\d+)?)"', svg)
+    view_box = re.search(r'viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"', svg)
     if "<svg" not in svg or "</svg>" not in svg or not view_box:
         fail("SVG logo must be well-formed and declare a viewBox")
     if float(view_box.group(1)) != float(view_box.group(2)):
