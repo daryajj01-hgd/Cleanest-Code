@@ -1,6 +1,6 @@
-# Superpowers for OpenCode
+# Cleanest Code for OpenCode
 
-Complete guide for using Superpowers with [OpenCode.ai](https://opencode.ai).
+Complete guide for using Cleanest Code with [OpenCode.ai](https://opencode.ai).
 
 ## Installation
 
@@ -12,7 +12,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git"]
+  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
 }
 ```
 
@@ -22,7 +22,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git"]
+  "plugins": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git"]
 }
 ```
 
@@ -34,7 +34,7 @@ Restart OpenCode. V2 uses the `opencode` command; `opencode2` may be available
 as an alias. The plugin installs through OpenCode's plugin manager and
 registers all skills.
 
-Verify by asking: "Tell me about your superpowers"
+Verify by asking: "Show me the Cleanest Code engineering workflows available in this session."
 
 ### Migrating from the old symlink-based install (V1)
 
@@ -94,16 +94,16 @@ description: Use when [condition] - [what it does]
 
 Create project-specific skills in `.opencode/skills/` within your project.
 
-**V2 Skill Priority:** Project skills > Personal skills > Superpowers skills. On
-tested V1 1.18.31, bundled Superpowers skills take precedence when a personal
+**V2 Skill Priority:** Project skills > Personal skills > Cleanest Code skills. On
+tested V1 1.18.31, bundled Cleanest Code skills take precedence when a personal
 or project skill has the same name; use distinct names for personal and project
 skills. This behavior is unchanged by the migration.
 
 ## Updating
 
-OpenCode installs Superpowers through a git-backed package spec. Some OpenCode
+OpenCode installs Cleanest Code through its existing git-backed package identifier. Some OpenCode
 and Bun versions pin that resolved git dependency in a lockfile or cache, so a
-restart may not pick up the newest Superpowers commit. If updates do not appear,
+restart may not pick up the newest Cleanest Code commit. If updates do not appear,
 clear OpenCode's package cache or reinstall the plugin.
 
 To pin a specific version, add a tag or commit to the spec (same form for the
@@ -111,7 +111,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git#v7.0.2"]
+  "plugin": ["superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git#v7.0.2"]
 }
 ```
 
@@ -121,7 +121,7 @@ On V2, pin `v6.4.1` or later; `v6.3.0` and earlier releases load only on V1.
 
 The plugin does two things, using host-flavor-specific APIs:
 
-1. **Registers the skills directory** so OpenCode discovers all superpowers skills without symlinks or manual config.
+1. **Registers the skills directory** so OpenCode discovers all Cleanest Code skills without symlinks or manual config.
     - **V1:** via the `config` hook, injecting into `config.skills.paths`
     - **V2:** via the `setup()` function using `ctx.skill.transform()` (V2 native API, confirmed active at runtime)
 2. **Injects bootstrap context** with a flavor-specific tool mapping: V1 sessions get the V1 tool names below, and V2 sessions get the V2 names.
@@ -202,7 +202,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/daryajj01-hgd/superpowers-engineering.git --prefix "$HOME\.config\opencode"
+npm install superpowers@git+https://github.com/daryajj01-hgd/Cleanest-Code.git --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -238,7 +238,7 @@ package name, not a local directory.
 
 ## Getting Help
 
-- Report issues: https://github.com/daryajj01-hgd/superpowers-engineering/issues
-- Main documentation: https://github.com/daryajj01-hgd/superpowers-engineering
+- Report issues: https://github.com/daryajj01-hgd/Cleanest-Code/issues
+- Main documentation: https://github.com/daryajj01-hgd/Cleanest-Code
 - OpenCode V2 docs: https://opencode.ai/v2/docs/
 - OpenCode V1 docs: https://opencode.ai/docs/

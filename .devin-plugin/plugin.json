@@ -1,9 +1,9 @@
 {
   "name": "superpowers",
   "version": "7.0.2",
-  "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
-  "homepage": "https://github.com/daryajj01-hgd/superpowers-engineering",
-  "repository": "https://github.com/daryajj01-hgd/superpowers-engineering",
+  "description": "Cleanest Code engineering workflows for planning, test-driven development, debugging, collaboration, and review.",
+  "homepage": "https://github.com/daryajj01-hgd/Cleanest-Code",
+  "repository": "https://github.com/daryajj01-hgd/Cleanest-Code",
   "license": "MIT",
   "keywords": [
     "brainstorming",

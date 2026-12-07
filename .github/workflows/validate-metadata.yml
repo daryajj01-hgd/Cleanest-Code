@@ -1,0 +1,87 @@
+name: Validate repository metadata
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "branding/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    name: Validate manifests and brand assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Validate JSON manifests and referenced brand assets
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import path from "node:path";
+
+          const manifests = [
+            ".claude-plugin/marketplace.json",
+            ".claude-plugin/plugin.json",
+            ".codex-plugin/plugin.json",
+            ".antigravity-plugin/plugin.json",
+            ".kimi-plugin/plugin.json",
+            ".cursor-plugin/plugin.json",
+            ".devin-plugin/plugin.json",
+            ".agents/plugins/marketplace.json",
+            ".muse-plugin/marketplace.json",
+            "package.json"
+          ];
+
+          for (const file of manifests) {
+            JSON.parse(fs.readFileSync(file, "utf8"));
+            console.log("Valid JSON:", file);
+          }
+
+          const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+          const antigravity = readJson(".antigravity-plugin/plugin.json");
+          const codex = readJson(".codex-plugin/plugin.json");
+          const assets = [
+            antigravity.logo,
+            codex.interface?.composerIcon,
+            codex.interface?.logo
+          ].filter(Boolean);
+
+          for (const asset of assets) {
+            const normalized = asset.replace(/^\.\//, "");
+            if (!fs.existsSync(normalized)) {
+              throw new Error(`Missing referenced asset: ${normalized}`);
+            }
+            if (path.extname(normalized).toLowerCase() === ".svg") {
+              const svg = fs.readFileSync(normalized, "utf8");
+              if (!/<svg\b/.test(svg) || !/<\/svg>\s*$/.test(svg)) {
+                throw new Error(`Invalid SVG structure: ${normalized}`);
+              }
+              if (!/viewBox="0 0 (\d+(?:\.\d+)?) \1"/.test(svg)) {
+                throw new Error(`SVG must have a square viewBox: ${normalized}`);
+              }
+            }
+            console.log("Valid referenced asset:", normalized);
+          }
+
+          const marketplace = readJson(".claude-plugin/marketplace.json");
+          const readme = fs.readFileSync("README.md", "utf8");
+          const installTarget = readme.match(/\/plugin install ([^\s]+)/)?.[1];
+          const expectedTarget = `${marketplace.plugins?.[0]?.name}@${marketplace.name}`;
+          if (installTarget !== expectedTarget) {
+            throw new Error(`Claude install target mismatch: expected ${expectedTarget}, got ${installTarget}`);
+          }
+
+          if (!fs.existsSync("LICENSE")) {
+            throw new Error("LICENSE file is missing");
+          }
+          console.log("Metadata checks passed.");
+          NODE

@@ -1,12 +1,12 @@
 {
   "name": "superpowers",
-  "displayName": "Superpowers",
+  "displayName": "Cleanest Code",
   "version": "7.0.2",
-  "description": "Make your coding agent a better engineer",
-  "logo": "assets/antigravity-logo.png",
+  "description": "Practical engineering workflows for planning, testing, debugging, and reviewing code",
+  "logo": "assets/cleanest-code-mark.svg",
   "suggestedPrompts": [
-    "I've got an idea for something I'd like to build",
-    "Let's figure out why this broke"
+    "Help me explore an idea and turn it into an implementation plan",
+    "Let's investigate the root cause of this bug"
   ],
   "category": "Developer Tools",
   "keywords": [
@@ -17,7 +17,7 @@
     "best-practices",
     "workflows"
   ],
-  "homepage": "https://github.com/daryajj01-hgd/superpowers-engineering",
-  "repository": "https://github.com/daryajj01-hgd/superpowers-engineering",
+  "homepage": "https://github.com/daryajj01-hgd/Cleanest-Code",
+  "repository": "https://github.com/daryajj01-hgd/Cleanest-Code",
   "license": "MIT"
 }

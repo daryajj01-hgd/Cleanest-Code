@@ -1,7 +1,7 @@
 {
-  "name": "superpowers-dev",
+  "name": "cleanest-code",
   "interface": {
-    "displayName": "Superpowers Dev"
+    "displayName": "Cleanest Code"
   },
   "plugins": [
     {
